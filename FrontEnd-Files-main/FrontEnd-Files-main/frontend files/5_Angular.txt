@@ -1,0 +1,305 @@
+1. Include different form elements into your program like textbox, selectbox, checkbox
+and radiobutton.
+
+<!DOCTYPE html>
+<html ng-app="myApp">
+
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myController">
+
+<h2>Registration Form</h2>
+
+<form>
+
+Name:
+<input type="text" ng-model="name">
+
+<br><br>
+
+Gender:
+
+<input type="radio" ng-model="gender" value="Male">Male
+
+<input type="radio" ng-model="gender" value="Female">Female
+
+<br><br>
+
+Course:
+
+<select ng-model="course">
+
+<option value="">Select</option>
+
+<option>Java</option>
+
+<option>Python</option>
+
+<option>AngularJS</option>
+
+<option>React</option>
+
+</select>
+
+<br><br>
+
+Skills:
+
+<input type="checkbox" ng-model="java">Java
+
+<input type="checkbox" ng-model="python">Python
+
+<input type="checkbox" ng-model="react">React
+
+<br><br>
+
+<button>Submit</button>
+
+</form>
+
+</body>
+</html>
+
+
+
+2. Validate the form using required and email. Also apply a custom validation.
+
+<!DOCTYPE html>
+
+<html ng-app="myApp">
+
+<head>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<style>
+
+.error{
+
+color:red;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<form name="myForm" novalidate>
+
+Name
+
+<input
+
+type="text"
+
+name="username"
+
+ng-model="user.name"
+
+required>
+
+<span class="error"
+
+ng-show="myForm.username.$touched && myForm.username.$error.required">
+
+Name Required
+
+</span>
+
+<br><br>
+
+Email
+
+<input
+
+type="email"
+
+name="email"
+
+ng-model="user.email"
+
+required>
+
+<span class="error"
+
+ng-show="myForm.email.$error.email">
+
+Invalid Email
+
+</span>
+
+<br><br>
+
+Age
+
+<input
+
+type="number"
+
+ng-model="user.age"
+
+min="18"
+
+max="60">
+
+<br><br>
+
+<button
+
+ng-disabled="myForm.$invalid">
+
+Submit
+
+</button>
+
+</form>
+
+</body>
+
+</html>
+
+
+
+
+3. Program to apply animations to ng-show and ng-hide.
+
+
+<!DOCTYPE html>
+
+<html ng-app="myApp">
+
+<head>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-animate.js"></script>
+
+<style>
+
+.box{
+
+width:250px;
+
+height:120px;
+
+background:skyblue;
+
+padding:20px;
+
+transition:0.5s;
+
+}
+
+.ng-hide{
+
+opacity:0;
+
+}
+
+</style>
+
+</head>
+
+<body ng-controller="myController">
+
+<button
+
+ng-click="show=!show">
+
+Toggle
+
+</button>
+
+<br><br>
+
+<div
+
+class="box"
+
+ng-show="show">
+
+Welcome to AngularJS
+
+</div>
+
+<script>
+
+angular.module("myApp",["ngAnimate"])
+
+.controller("myController",function($scope){
+
+$scope.show=true;
+
+});
+
+</script>
+
+</body>
+
+</html>
+
+
+
+4. Program to show routing using ng-route. Also include $routeProvider and otherwise()
+into your program.
+
+<!DOCTYPE html>
+
+<html ng-app="myApp">
+
+<head>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.js"></script>
+
+</head>
+
+<body>
+
+<a href="#!home">Home</a>
+
+|
+
+<a href="#!about">About</a>
+
+<div ng-view></div>
+
+<script>
+
+var app=angular.module("myApp",["ngRoute"]);
+
+app.config(function($routeProvider){
+
+$routeProvider
+
+.when("/home",{
+
+template:"<h2>Home Page</h2>"
+
+})
+
+.when("/about",{
+
+template:"<h2>About Page</h2>"
+
+})
+
+.otherwise({
+
+redirectTo:"/home"
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>
+

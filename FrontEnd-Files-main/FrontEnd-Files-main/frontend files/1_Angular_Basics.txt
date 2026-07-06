@@ -1,0 +1,118 @@
+Q1. Write a program to evaluate expressions using {{ }}. Create a text box and change the background of the text box when we give a color value.
+
+
+-> {{ }}
+AngularJS expressions are written inside
+
+->ng-model
+It stores whatever the user types.
+
+->ng-style
+Changes CSS dynamically.
+
+<!DOCTYPE html>
+<html ng-app>
+
+<head>
+    <title>AngularJS Expressions</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body>
+
+<h2>AngularJS Expression Example</h2>
+
+<p>5 + 10 = {{5 + 10}}</p>
+
+<p>Enter Background Color:</p>
+
+<input type="text" ng-model="bgColor" placeholder="Enter color">
+
+<br><br>
+
+<input type="text"
+       placeholder="Background changes"
+       ng-style="{'background-color': bgColor}">
+
+</body>
+</html>
+
+
+Q2. Understand a module and program to include a directive and a controller inside a module from external JS file.
+
+app.js:
+
+var app = angular.module("myApp", []);
+app.controller("myController", function($scope){
+$scope.name="Subramanyam";
+});
+app.directive("welcome",function(){
+return{
+template:"<h2>Welcome to AngularJS</h2>"
+};
+});
+
+
+index.html:
+
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<script src="app.js"></script>
+</head>
+<body ng-controller="myController">
+<h2>{{name}}</h2>
+<welcome></welcome>
+</body>
+</html>
+
+Q3. Write a program to bind data using ng-model. Use ng-init, ng-repeat and ng-include directives.
+
+header.html
+<h2>AngularJS Header</h2>
+
+index.html
+<!DOCTYPE html>
+<html ng-app>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body>
+<div ng-init="fruits=['Apple','Banana','Mango']">
+<h2>Data Binding</h2>
+<input type="text" ng-model="name">
+<p>Hello {{name}}</p>
+<h2>Fruit List</h2>
+<ul>
+<li ng-repeat="fruit in fruits">
+{{fruit}}
+</li>
+
+
+Q4. What is a scope and program with $scope and $rootScope?
+
+app.js:
+
+var app=angular.module("myApp",[]);
+app.run(function($rootScope){
+$rootScope.company="JALA Academy";
+});
+app.controller("myController",function($scope){
+$scope.name="Subramanyam";
+});
+
+index.html:
+
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<script src="app.js"></script>
+</head>
+<body ng-controller="myController">
+<h2>Name : {{name}}</h2>
+<h2>Company : {{company}}</h2>
+</body>
+</html>

@@ -1,0 +1,203 @@
+1. Program to apply various filters like date, uppercase, lowercase, number etc. and
+also apply a custom filter
+
+<!DOCTYPE html>
+<html ng-app="myApp">
+
+<head>
+    <title>AngularJS Filters</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myController">
+
+<h2>AngularJS Filters Example</h2>
+
+<p>Uppercase : {{name | uppercase}}</p>
+
+<p>Lowercase : {{name | lowercase}}</p>
+
+<p>Date : {{today | date:'dd/MM/yyyy'}}</p>
+
+<p>Number : {{salary | number:2}}</p>
+
+<p>Currency : {{salary | currency}}</p>
+
+<p>Custom Filter : {{name | reverse}}</p>
+
+<script>
+
+var app = angular.module("myApp", []);
+
+app.filter("reverse", function () {
+
+    return function (text) {
+
+        return text.split("").reverse().join("");
+
+    };
+
+});
+
+app.controller("myController", function ($scope) {
+
+    $scope.name = "Subramanyam";
+
+    $scope.salary = 45678.456;
+
+    $scope.today = new Date();
+
+});
+
+</script>
+
+</body>
+
+</html>
+
+
+2. Program with various services like $location, $http, $timeout etc. and also use
+custom service.
+
+<!DOCTYPE html>
+<html ng-app="myApp">
+
+<head>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+
+<body ng-controller="myController">
+
+<h2>{{message}}</h2>
+
+<p>Current URL : {{url}}</p>
+
+<script>
+
+var app=angular.module("myApp",[]);
+
+app.service("welcomeService",function(){
+
+this.getMessage=function(){
+
+return "Welcome to AngularJS";
+
+};
+
+});
+
+app.controller("myController",
+
+function($scope,$location,$timeout,welcomeService){
+
+$scope.message=welcomeService.getMessage();
+
+$scope.url=$location.absUrl();
+
+$timeout(function(){
+
+$scope.message="Message Changed After 3 Seconds";
+
+},3000);
+
+});
+
+</script>
+
+</body>
+
+</html>
+
+
+
+
+3. Program to show various http methods like get(),post() and properties like .config,
+.data, .status.
+
+<!DOCTYPE html>
+<html ng-app="myApp">
+
+<head>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+
+<body ng-controller="myController">
+
+<h2>HTTP GET Example</h2>
+
+<p>{{status}}</p>
+
+<p>{{data}}</p>
+
+<script>
+
+var app=angular.module("myApp",[]);
+
+app.controller("myController",
+
+function($scope,$http){
+
+$http.get("https://jsonplaceholder.typicode.com/posts/1")
+
+.then(function(response){
+
+$scope.status=response.status;
+
+$scope.data=response.data.title;
+
+$scope.config=response.config;
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>
+
+
+
+4. Program that includes the Angular API like angular.lowercase() and
+angular.uppercase().
+
+
+<!DOCTYPE html>
+<html ng-app>
+
+<head>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+
+<body>
+
+<script>
+
+document.write(
+
+angular.uppercase("welcome")
+
+);
+
+document.write("<br>");
+
+document.write(
+
+angular.lowercase("WELCOME")
+
+);
+
+</script>
+
+</body>
+
+</html>
+

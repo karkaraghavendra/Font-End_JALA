@@ -1,0 +1,334 @@
+Q1. A page which specifies a black border for a table and changes its color when hovered.
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Table Hover</title>
+
+<style>
+
+table{
+    border-collapse:collapse;
+    width:50%;
+}
+
+table,th,td{
+    border:2px solid black;
+    padding:10px;
+    text-align:center;
+}
+
+table:hover{
+    background-color:lightblue;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Table Hover Example</h2>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+</tr>
+
+<tr>
+<td>101</td>
+<td>Subramanyam</td>
+</tr>
+
+<tr>
+<td>102</td>
+<td>Rahul</td>
+</tr>
+
+</table>
+
+</body>
+
+</html>
+
+
+
+
+2Q. Apply different visibility by an element (visibility: hidden, visible, collapse) and use
+different types of display for an element (display: none, inline, block, contents, list-item)
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<style>
+
+.hidden{
+
+visibility:hidden;
+
+}
+
+.visible{
+
+visibility:visible;
+
+}
+
+.none{
+
+display:none;
+
+}
+
+.inline{
+
+display:inline;
+
+background:yellow;
+
+}
+
+.block{
+
+display:block;
+
+background:lightgreen;
+
+margin-top:10px;
+
+}
+
+.contents{
+
+display:contents;
+
+}
+
+.list{
+
+display:list-item;
+
+margin-left:30px;
+
+}
+
+table{
+
+border-collapse:collapse;
+
+}
+
+td{
+
+border:1px solid black;
+
+padding:10px;
+
+}
+
+.collapse{
+
+visibility:collapse;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Visibility Examples</h2>
+
+<p class="hidden">Hidden Paragraph</p>
+
+<p class="visible">Visible Paragraph</p>
+
+<h2>Display Examples</h2>
+
+<p class="none">This is hidden using display none</p>
+
+<span class="inline">Inline Element</span>
+
+<div class="block">Block Element</div>
+
+<div class="contents">
+<span>Display Contents Example</span>
+</div>
+
+<div class="list">Display List Item</div>
+
+<h2>Collapse Example</h2>
+
+<table>
+
+<tr>
+<td>Visible Row</td>
+</tr>
+
+<tr class="collapse">
+<td>Collapsed Row</td>
+</tr>
+
+</table>
+
+</body>
+
+</html>
+
+
+
+
+3. A long page which should have two links "click to go to bottom of page" and "click to
+go to top of page" . Also set their scroll-behavior to scroll smoothly.
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<style>
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+body{
+
+height:2000px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a href="#bottom">
+
+Go to Bottom
+
+</a>
+
+<br><br>
+
+<div id="top"></div>
+
+<br><br><br><br><br><br><br><br><br><br>
+
+<div style="margin-top:1600px;" id="bottom">
+
+<h2>Bottom of Page</h2>
+
+<a href="#top">
+
+Go to Top
+
+</a>
+
+</div>
+
+</body>
+
+</html>
+
+
+
+
+
+4. Add padding and margin with different size and understand the difference between
+them
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<style>
+
+.box{
+
+background:skyblue;
+
+padding:30px;
+
+margin:50px;
+
+border:2px solid black;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+Padding and Margin Example
+
+</div>
+
+</body>
+
+</html>
+
+
+
+
+
+Q5.A page with multiple background images for an webpage or element and define their
+adjustable sizes.
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<style>
+
+body{
+
+background-image:
+
+url("https://media.licdn.com/dms/image/v2/C560BAQHyulEctCVtAQ/company-logo_200_200/company-logo_200_200/0/1648382390262/jala_academy_logo?e=2147483647&v=beta&t=e3QSL7vFdBD64_9EIUW6iTSOt_89w5fE4fL0Z-wyfnE"),
+
+url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJKtMggWVK6edMifGGSV4iA25jZYcsCF2VNQmXKXDW3CmSjPTx0xlf9mgu&s=10");
+
+background-repeat:no-repeat,no-repeat;
+
+background-position:left top,right bottom;
+
+background-size:150px 150px,300px 300px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>
+
+Multiple Background Images
+
+</h2>
+
+</body>
+
+</html>
+
+
+

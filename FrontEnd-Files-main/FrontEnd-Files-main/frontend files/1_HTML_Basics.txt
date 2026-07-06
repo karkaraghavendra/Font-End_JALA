@@ -1,0 +1,102 @@
+HTML Basics:
+
+Q1. Understand the basics.html which was already created.
+
+The basics.html file is a sample HTML webpage created to understand the basic structure and commonly used HTML tags.
+It demonstrates how different HTML elements are used to build a web page. By studying this file, 
+we learn how HTML organizes content such as headings, paragraphs, images, links, lists, and other elements.
+
+
+Q2. Develop your own basics.html using all the following HTML tags
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTML Basics Assignment</title>
+</head>
+<body>
+    <h1>Welcome to HTML Basics</h1>
+    <p>
+        HTML stands for <b>HyperText Markup Language</b>.
+        It is used to create <i>web pages</i>.
+    </p>
+    <a href="https://jalaacademy.com/" target="_blank">
+        Visit Jala Academy
+    </a>
+    <hr>
+    <h3>Programming Languages</h3>
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+    </ul>
+    <label>Name :</label>
+    <input type="text">
+    <br><br>
+    <blockquote>
+        "Learning HTML is the first step towards becoming a Web Developer."
+    </blockquote>
+    <img src="https://via.placeholder.com/200"
+         alt="Sample Image">
+
+    <br><br>
+    <div style="background-color:lightblue;padding:15px;">
+        This is a DIV element.
+    </div>
+    <br>
+    <span style="color:red;">
+        This is a SPAN element.
+    </span>
+</body>
+</html>
+
+
+Q3. Navigate within the page to a different section.
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Navigation Example</title>
+</head>
+<body>
+<h2>Contents</h2>
+<a href="#about">Go to About</a><br>
+<a href="#contact">Go to Contact</a>
+<br><br><br><br><br><br><br><br><br><br>
+<h2 id="about">About Section</h2>
+<p>This is the About section.</p>
+<br><br><br><br><br><br><br><br><br><br>
+<h2 id="contact">Contact Section</h2>
+<p>This is the Contact section.</p>
+</body>
+</html>
+
+
+Q4. Use pseudo classes and pseudo elements into your webpage.
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pseudo Classes</title>
+
+    <style>
+
+        a:hover{
+            color:red;
+        }
+
+        p::first-letter{
+            font-size:35px;
+            color:blue;
+        }
+
+    </style>
+
+</head>
+<body>
+<a href="#">Move Mouse Here</a>
+<p>
+This paragraph demonstrates pseudo-elements.
+</p>
+</body>
+</html>

@@ -1,0 +1,233 @@
+Q1. Add an event listener to a button. When we click on it, it should display the current date and time.
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Event Listener Example</title>
+</head>
+
+<body>
+
+<h2>Current Date and Time</h2>
+
+<button id="btn">Show Date & Time</button>
+
+<p id="demo"></p>
+
+<script>
+
+document.getElementById("btn").addEventListener("click", showDate);
+
+function showDate(){
+
+document.getElementById("demo").innerHTML=new Date();
+
+}
+
+</script>
+
+</body>
+
+</html>
+
+
+
+
+2. Show the javascript validation. When you click submit, the text box doesn't need to
+be empty.
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Validation</title>
+</head>
+
+<body>
+
+<form onsubmit="return validate()">
+
+<label>Name</label>
+
+<input type="text" id="name">
+
+<input type="submit">
+
+</form>
+
+<script>
+
+function validate(){
+
+var name=document.getElementById("name").value;
+
+if(name==""){
+
+alert("Name cannot be empty");
+
+return false;
+
+}
+
+alert("Form Submitted Successfully");
+
+return true;
+
+}
+
+</script>
+
+</body>
+
+</html>
+
+
+
+3. How console.log() can be used for Debugging.
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Console Log</title>
+
+</head>
+
+<body>
+
+<button onclick="test()">Click Me</button>
+
+<script>
+
+function test(){
+
+var a=10;
+
+var b=20;
+
+var c=a+b;
+
+console.log("Value of A:",a);
+
+console.log("Value of B:",b);
+
+console.log("Sum:",c);
+
+}
+
+</script>
+
+</body>
+
+</html>
+
+
+
+4. Write functions to set a cookie, get a cookie and check a cookie in a single program
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Cookies Example</title>
+
+</head>
+
+<body>
+
+<button onclick="setCookie()">Set Cookie</button>
+
+<button onclick="getCookie()">Get Cookie</button>
+
+<button onclick="checkCookie()">Check Cookie</button>
+
+<script>
+
+function setCookie(){
+
+document.cookie="username=Subramanyam";
+
+alert("Cookie Created");
+
+}
+
+function getCookie(){
+
+alert(document.cookie);
+
+}
+
+function checkCookie(){
+
+if(document.cookie!=""){
+
+alert("Cookie Exists");
+
+}
+
+else{
+
+alert("Cookie Not Found");
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
+
+
+5. Create a JSON object and access it using dot notation.
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>JSON Example</title>
+
+</head>
+
+<body>
+
+<p id="demo"></p>
+
+<script>
+
+var student={
+
+id:101,
+
+name:"Subramanyam",
+
+course:"JavaScript",
+
+city:"Hyderabad"
+
+};
+
+document.getElementById("demo").innerHTML=
+
+student.name+"<br>"+
+
+student.course+"<br>"+
+
+student.city;
+
+</script>
+
+</body>
+
+</html>
+
+
+
+
+

@@ -1,0 +1,258 @@
+1. Fetch the data from mysql database table to AngularJS program.
+
+<!DOCTYPE html>
+<html ng-app="myApp">
+
+<head>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<style>
+
+table{
+
+border-collapse:collapse;
+
+width:70%;
+
+}
+
+table,th,td{
+
+border:1px solid black;
+
+padding:10px;
+
+text-align:center;
+
+}
+
+</style>
+
+</head>
+
+<body ng-controller="myController">
+
+<h2>Student Records</h2>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Course</th>
+
+</tr>
+
+<tr ng-repeat="student in students">
+
+<td>{{student.id}}</td>
+
+<td>{{student.name}}</td>
+
+<td>{{student.course}}</td>
+
+</tr>
+
+</table>
+
+<script>
+
+var app=angular.module("myApp",[]);
+
+app.controller("myController",function($scope){
+
+$scope.students=[
+
+{id:101,name:"Subramanyam",course:"Java"},
+
+{id:102,name:"Ravi",course:"Python"},
+
+{id:103,name:"Anil",course:"React"}
+
+];
+
+});
+
+</script>
+
+</body>
+
+</html>
+
+
+2. What is DOM(Document Object Model). Use ng-show, ng-hide and ng-disabled into
+your program.
+
+<!DOCTYPE html>
+<html ng-app="myApp">
+
+<head>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+
+<body ng-controller="myController">
+
+<label>
+
+<input type="checkbox"
+
+ng-model="showText">
+
+Show Message
+
+</label>
+
+<br><br>
+
+<p ng-show="showText">
+
+Welcome to AngularJS
+
+</p>
+
+<p ng-hide="showText">
+
+Message Hidden
+
+</p>
+
+<br>
+
+<input
+
+type="text"
+
+ng-disabled="disableBox"
+
+placeholder="Enter Name">
+
+<br><br>
+
+<button
+
+ng-click="disableBox=!disableBox">
+
+Enable / Disable Textbox
+
+</button>
+
+<script>
+
+var app=angular.module("myApp",[]);
+
+app.controller("myController",
+
+function($scope){
+
+$scope.showText=false;
+
+$scope.disableBox=false;
+
+});
+
+</script>
+
+</body>
+
+</html>
+
+
+
+3. Program that performs various events using ng-click, ng-mousemove and $event.
+
+
+<!DOCTYPE html>
+<html ng-app="myApp">
+
+<head>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+
+<body ng-controller="myController">
+
+<h2>AngularJS Events</h2>
+
+<button
+
+ng-click="count=count+1">
+
+Click Me
+
+</button>
+
+<p>
+
+Button Clicked :
+
+{{count}}
+
+Times
+
+</p>
+
+<hr>
+
+<div
+
+style="width:300px;
+
+height:150px;
+
+background:lightblue"
+
+ng-mousemove="mouseMove($event)">
+
+Move Mouse Here
+
+</div>
+
+<p>
+
+X Coordinate :
+
+{{x}}
+
+</p>
+
+<p>
+
+Y Coordinate :
+
+{{y}}
+
+</p>
+
+<script>
+
+var app=angular.module("myApp",[]);
+
+app.controller("myController",
+
+function($scope){
+
+$scope.count=0;
+
+$scope.mouseMove=function(event){
+
+$scope.x=event.clientX;
+
+$scope.y=event.clientY;
+
+};
+
+});
+
+</script>
+
+</body>
+
+</html>
+

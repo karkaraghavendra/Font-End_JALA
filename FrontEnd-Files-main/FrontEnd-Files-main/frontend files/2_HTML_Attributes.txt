@@ -1,0 +1,237 @@
+Q1. Design a web page using all the below input attributes
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTML Input Types</title>
+</head>
+<body>
+<h2>User Registration Form</h2>
+<form>
+<label>Name:</label>
+<input type="text" placeholder="Enter Name">
+<br><br>
+<label>Password:</label>
+<input type="password" placeholder="Enter Password">
+<br><br>
+<label>Gender:</label>
+<input type="radio" name="gender">
+Male
+<input type="radio" name="gender">
+Female
+<br><br>
+<label>Skills:</label>
+<input type="checkbox">
+HTML
+<input type="checkbox">
+CSS
+<input type="checkbox">
+JavaScript
+<br><br>
+<input type="button" value="Click Me">
+<input type="submit">
+<input type="reset">
+</form>
+</body>
+
+</html>
+
+
+
+Q2. HTML5 Input Types
+type=number, range, color, date, file, time, month, week, email
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>HTML5 Input Types</title>
+</head>
+<body>
+<h2>HTML5 Input Types</h2>
+<form>
+Number :
+<input type="number">
+<br><br>
+Range :
+<input type="range">
+<br><br>
+Color :
+<input type="color">
+<br><br>
+Date :
+<input type="date">
+<br><br>
+File :
+<input type="file">
+<br><br>
+Time :
+<input type="time">
+<br><br>
+Month :
+<input type="month">
+<br><br>
+Week :
+<input type="week">
+<br><br>
+Email :
+<input type="email">
+</form>
+</body>
+</html>
+
+
+Q3. Apply all the below input restrictions
+disabled, max, maxlength, min, readonly, required, size, value
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Input Restrictions</title>
+
+</head>
+
+<body>
+
+<h2>Input Restrictions</h2>
+
+<form>
+
+Disabled
+
+<input type="text" value="Disabled Field" disabled>
+
+<br><br>
+
+Readonly
+
+<input type="text" value="Read Only" readonly>
+
+<br><br>
+
+Required
+
+<input type="text" required>
+
+<br><br>
+
+Maximum
+
+<input type="number" max="100">
+
+<br><br>
+
+Minimum
+
+<input type="number" min="10">
+
+<br><br>
+
+Max Length
+
+<input type="text" maxlength="10">
+
+<br><br>
+
+Size
+
+<input type="text" size="30">
+
+<br><br>
+
+Default Value
+
+<input type="text" value="JALA Academy">
+
+<br><br>
+
+<input type="submit">
+
+</form>
+
+</body>
+
+</html>
+
+
+Q4. Develop a web page using target attribute.
+
+->target="_blank"
+->target="_self"
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Target Attribute</title>
+
+</head>
+
+<body>
+
+<h2>Target Attribute Example</h2>
+
+<a href="https://www.google.com"
+target="_blank">
+
+Open Google in New Tab
+
+</a>
+
+<br><br>
+
+<a href="https://www.wikipedia.org"
+target="_self">
+
+Open Wikipedia in Same Tab
+
+</a>
+
+</body>
+
+</html>
+
+
+Q5. Use Iframes and Marquee in your webpage.
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Iframe and Marquee</title>
+
+</head>
+
+<body>
+
+<h2>Marquee Example</h2>
+
+<marquee
+behavior="scroll"
+direction="left">
+
+Welcome to JALA Academy
+
+</marquee>
+
+<h2>Iframe Example</h2>
+
+<iframe
+
+src="https://www.wikipedia.org"
+
+width="700"
+
+height="400">
+
+</iframe>
+
+</body>
+
+</html>
+
+
+

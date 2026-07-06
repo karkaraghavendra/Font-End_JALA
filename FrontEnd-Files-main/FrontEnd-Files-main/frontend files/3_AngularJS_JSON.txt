@@ -1,0 +1,212 @@
+1. Create a table and recieve the contents from JSON file, sort it using filters. Show the
+usage of $index, $odd and $even.
+
+->You need to
+
+Create JSON data
+Display it in a table
+Sort it
+Show row number
+Highlight odd/even rows
+
+
+
+<!DOCTYPE html>
+<html ng-app="myApp">
+
+<head>
+
+<title>AngularJS JSON</title>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<style>
+
+table{
+
+border-collapse:collapse;
+
+width:80%;
+
+}
+
+table,th,td{
+
+border:1px solid black;
+
+padding:10px;
+
+text-align:center;
+
+}
+
+.odd{
+
+background:#f2f2f2;
+
+}
+
+.even{
+
+background:#d9f9d9;
+
+}
+
+</style>
+
+</head>
+
+<body ng-controller="myController">
+
+<h2>Student Details</h2>
+
+<table>
+
+<tr>
+
+<th>S.No</th>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Course</th>
+
+<th>Odd/Even</th>
+
+</tr>
+
+<tr ng-repeat="student in students | orderBy:'name'"
+
+ng-class="$odd ? 'odd':'even'">
+
+<td>{{$index+1}}</td>
+
+<td>{{student.id}}</td>
+
+<td>{{student.name}}</td>
+
+<td>{{student.course}}</td>
+
+<td>{{$odd ? 'Odd Row':'Even Row'}}</td>
+
+</tr>
+
+</table>
+
+<script>
+
+var app=angular.module("myApp",[]);
+
+app.controller("myController",function($scope){
+
+$scope.students=[
+
+{id:101,name:"Subramanyam",course:"Java"},
+
+{id:102,name:"Ravi",course:"Python"},
+
+{id:103,name:"Anil",course:"React"},
+
+{id:104,name:"Kiran",course:"Angular"}
+
+];
+
+});
+
+</script>
+
+</body>
+
+</html>
+
+
+
+Output
+S.No	ID	Name	Course	Odd/Even
+1	103	Anil	React	Odd Row
+2	104	Kiran	Angular	Even Row
+3	102	Ravi	Python	Odd Row
+4	101	Subramanyam	Java	Even Row
+
+
+
+
+
+
+
+
+
+2. Create a select element with some options. Spot the difference between ng-options
+and ng-repeat by using both inside the program.
+
+
+<!DOCTYPE html>
+<html ng-app="myApp">
+
+<head>
+
+<title>ng-options vs ng-repeat</title>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+</head>
+
+<body ng-controller="myController">
+
+<h2>Select using ng-options</h2>
+
+<select ng-model="selectedCourse"
+
+ng-options="course for course in courses">
+
+</select>
+
+<p>
+
+Selected :
+
+{{selectedCourse}}
+
+</p>
+
+<hr>
+
+<h2>Select using ng-repeat</h2>
+
+<select>
+
+<option ng-repeat="course in courses">
+
+{{course}}
+
+</option>
+
+</select>
+
+<script>
+
+var app=angular.module("myApp",[]);
+
+app.controller("myController",function($scope){
+
+$scope.courses=[
+
+"Java",
+
+"Python",
+
+"React",
+
+"Angular"
+
+];
+
+});
+
+</script>
+
+</body>
+
+</html>
+

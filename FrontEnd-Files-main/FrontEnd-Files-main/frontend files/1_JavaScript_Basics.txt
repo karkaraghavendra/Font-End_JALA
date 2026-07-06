@@ -1,0 +1,161 @@
+Q1. Write a program which consists of single-line and multi-line comments.
+
+->Single-line comment : "// This is a comment"
+->Multi-line comment:
+/*
+This is
+a multi-line
+comment
+*/
+Code:
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Comments</title>
+</head>
+<body>
+<h2>JavaScript Comments Example</h2>
+<script>
+// This is a single-line comment
+
+document.write("Hello JavaScript!<br>");
+/*
+This is a
+multi-line
+comment
+*/
+document.write("Comments are ignored by the browser.");
+</script>
+</body>
+</html>
+
+Q2. Create an array consisting of fruit names and when we click on a button sort it in descending order.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sort Fruits</title>
+</head>
+<body>
+<h2>Fruit Sorting</h2>
+<p id="demo"></p>
+<button onclick="sortFruits()">
+Sort Descending
+</button>
+<script>
+let fruits = ["Apple","Banana","Mango","Orange","Grapes"];
+
+document.getElementById("demo").innerHTML =
+fruits.join(", ");
+
+function sortFruits(){
+
+fruits.sort();
+
+fruits.reverse();
+
+document.getElementById("demo").innerHTML =
+fruits.join(", ");
+
+}
+</script>
+</body>
+</html>
+
+Q3. Write a program with FOR/IN loop.
+
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+let student = {
+name:"Subramanyam",
+age:22,
+city:"Hyderabad"
+};
+for(let key in student){
+document.write(key + " : " + student[key] + "<br>");
+}
+</script>
+</body>
+</html>
+
+Q4. Create an object "person" with properties firstname and lastname. Display these properties using two different ways of accessing.
+
+<!DOCTYPE html>
+<html>
+
+<body>
+
+<script>
+
+let person={
+
+firstname:"Subramanyam",
+
+lastname:"Koppoli"
+
+};
+
+// Dot notation
+
+document.write(person.firstname);
+
+document.write("<br>");
+
+document.write(person.lastname);
+
+document.write("<br><br>");
+
+// Bracket notation
+
+document.write(person["firstname"]);
+
+document.write("<br>");
+
+document.write(person["lastname"]);
+
+</script>
+
+</body>
+
+</html>
+
+
+Q5. Write a program with variable hoisting (initialization first then declaration).
+
+<!DOCTYPE html>
+<html>
+
+<body>
+
+<script>
+
+x = 100;
+
+document.write(x);
+
+var x;
+
+</script>
+
+</body>
+
+</html>
+
+Q6. Use strict mode in your program and understand why variable not declared causes error.
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<script>
+
+"use strict";
+
+x = 10;
+
+document.write(x);
+</script>
+</body>
+</html>
+
